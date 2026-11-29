@@ -1,7 +1,15 @@
 fastapi>=0.165.0
 langchain>=1.0
+langchain-anthropic
+langchain-classic
+langchain-community==0.4.2
+langchain-huggingface
+langchain-openai
 langchain-postgres>=0.0.19
 langsmith>=0.16.3
 pgvector>=0.3.6
 psycopg[binary]>=3.3.9
+pytest
+rank-bm25
+sentence-transformers
 uvicorn[standard]>=0.55.0
