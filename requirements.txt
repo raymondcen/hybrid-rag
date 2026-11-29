@@ -1,0 +1,7 @@
+fastapi>=0.165.0
+langchain>=1.0
+langchain-postgres>=0.0.19
+langsmith>=0.16.3
+pgvector>=0.3.6
+psycopg[binary]>=3.3.9
+uvicorn[standard]>=0.55.0
