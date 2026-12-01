@@ -11,7 +11,7 @@ The LLM is a swappable component. The value is retrieval, citations, refusal beh
 ## Scope
 
 - **Product (v1):** single-tenant. Each deployment serves one company's docs. Docs are ingested by a CLI or admin step pointed at a folder.
-- **Benchmark corpus:** fixed, large, keyword-heavy public docs set. It is the yardstick for evals, not the product. Build the pipeline against it first. Corpus not yet chosen.
+- **Benchmark corpus:** fixed, large, keyword-heavy public docs set. It is the yardstick for evals, not the product. Build the pipeline against it first. Kubernetes docs (`kubernetes/website`, `content/en/docs`, pinned SHA); see `docs/corpus.md`.
 - **rcen.dev deployment:** Ray's own instance (resume, project READMEs) behind a chatbot widget on rcen.dev. It is a normal deployment of the product, not a special case.
 - **Out of scope for v1:** multi-tenant hosting, end-user upload UI, auth beyond an admin key.
 
@@ -56,6 +56,15 @@ The serving container never re-embeds documents. It only embeds incoming queries
 - Production embedding model and reranker are picked by the ablation: retrieval quality, p95 latency, image size, RAM and per-query cost together.
 - One `requirements.txt` for runtime and tests, shared by `dev` and `main`.
 - `langchain-community` is sunset (langchain-ai/langchain-community#674) and pinned exactly. Only `BM25Retriever` and `HuggingFaceCrossEncoder` come from it. Do not add new imports from it.
+
+## Documentation
+
+- `docs/` holds project documentation. Update the relevant doc in the same change when a component is added or changed, a config option is introduced or an eval result changes a decision. Docs must not drift from the code.
+- `docs/adr/` holds Architecture Decision Records. Write one for any decision that is hard to reverse or that prompts "why did we do it this way?" later: BM25 implementation, RRF weights, chunking strategy, embedding model per index, reranker, benchmark corpus.
+- **ADR filename:** `NNNN-short-kebab-title.md`, numbered sequentially from `0001`.
+- **ADR sections:** Title, Status (Proposed / Accepted / Superseded by NNNN), Date, Context, Decision, Consequences, Evidence (eval numbers or links if measured).
+- Accepted ADRs are immutable. To change a decision, write a new ADR that supersedes it and update only the old one's Status line.
+- Before answering a design question, check `docs/adr/` for an existing decision. Follow it or explicitly propose superseding it.
 
 ## LangChain v1 imports
 
