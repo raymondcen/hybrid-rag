@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Corpus data: fetched by scripts/, never committed
+data/raw/*
+!data/raw/.gitignore
+data/processed/*
+!data/processed/.gitignore
